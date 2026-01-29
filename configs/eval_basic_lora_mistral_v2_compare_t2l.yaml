@@ -1,0 +1,43 @@
+model_config: configs/models/lora_mistral_v2_7b.yaml
+
+adapters:
+  - results/BasicLoRA/CompareT2L/piqa/adapter_epoch_0.pt
+  - results/BasicLoRA/CompareT2L/allenai_ai2_arc/adapter_epoch_0.pt
+  - results/BasicLoRA/CompareT2L/allenai_math_qa/adapter_epoch_0.pt
+  - results/BasicLoRA/CompareT2L/social_i_qa/adapter_epoch_0.pt
+  - results/BasicLoRA/CompareT2L/allenai_openbookqa/adapter_epoch_0.pt
+  - results/BasicLoRA/CompareT2L/tau_commonsense_qa/adapter_epoch_0.pt
+  - results/BasicLoRA/CompareT2L/winogrande/adapter_epoch_0.pt
+  - results/BasicLoRA/CompareT2L/Rowan_hellaswag/adapter_epoch_0.pt
+
+model:
+  lora_attn_modules: ['q_proj', 'v_proj']
+  apply_lora_to_mlp: False
+  lora_rank: 8
+  lora_alpha: 16
+
+batch_size: 32
+val_batch_size: 64
+num_batches: 8
+seed: 9
+
+datasets:
+  - dataset_repo_id: allenai/ai2_arc
+    dataset_name: ARC-Easy
+  - dataset_repo_id: allenai/openbookqa
+    dataset_name: main
+  - dataset_repo_id: winogrande
+    dataset_name: winogrande_xl
+  - dataset_repo_id: piqa
+    dataset_name: null
+  - dataset_repo_id: allenai/math_qa
+    dataset_name: null
+  - dataset_repo_id: Rowan/hellaswag
+    dataset_name: null
+  - dataset_repo_id: tau/commonsense_qa
+    dataset_name: null
+  - dataset_repo_id: social_i_qa
+    dataset_name: null
+
+results_table_path: csv/t2l_mistral_cross_evals.csv
+output_dir: null

@@ -1,0 +1,30 @@
+method_queue:
+  - BasicLoRA
+
+base_config: configs/base_config.yaml
+sleep_time: 30
+n_workers: 8
+params:
+  # model._component_: torchtune.models.gemma.lora_gemma_7b
+  model._component_: torchtune.models.mistral.lora_mistral_7b
+  routing_table_path: csv_files/mistral_basic_loras.csv
+  gradient_accumulation_steps: 1
+  autoconfigure: True
+  batch_size: 32
+  lr: 1e-4
+  val_batch_size: 64
+  eval_every_n_steps: 10000
+  epochs: 1
+  save_init: True
+  save_final_checkpoint: True
+
+  eval_on_test_before_training: False
+  eval_on_val_before_training: True
+
+  eval_on_test_intermediate: False
+  eval_on_val_intermediate: False
+
+  eval_on_test_final: False
+  eval_on_val_final: True
+
+# uv run new_runner.py --config configs/mistral_basic_loras.yaml

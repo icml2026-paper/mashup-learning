@@ -1,0 +1,37 @@
+model_config: configs/models/mistral_v2_7b.yaml
+
+checkpoints:
+  - results/BasicFull/mistral_v2_7b/piqa/model_epoch_4.pt
+  - results/BasicFull/mistral_v2_7b/allenai_ai2_arc/model_epoch_4.pt
+  - results/BasicFull/mistral_v2_7b/allenai_math_qa/model_epoch_4.pt
+  - results/BasicFull/mistral_v2_7b/social_i_qa/model_epoch_4.pt
+  - results/BasicFull/mistral_v2_7b/allenai_openbookqa/model_epoch_4.pt
+  - results/BasicFull/mistral_v2_7b/tau_commonsense_qa/model_epoch_4.pt
+  - results/BasicFull/mistral_v2_7b/winogrande/model_epoch_4.pt
+  - results/BasicFull/mistral_v2_7b/Rowan_hellaswag/model_epoch_4.pt
+
+batch_size: 32
+val_batch_size: 64
+num_batches: 8
+seed: 9
+
+datasets:
+  - dataset_repo_id: allenai/ai2_arc
+    dataset_name: ARC-Easy
+  - dataset_repo_id: allenai/openbookqa
+    dataset_name: main
+  - dataset_repo_id: winogrande
+    dataset_name: winogrande_xl
+  - dataset_repo_id: piqa
+    dataset_name: null
+  - dataset_repo_id: allenai/math_qa
+    dataset_name: null
+  - dataset_repo_id: Rowan/hellaswag
+    dataset_name: null
+  - dataset_repo_id: tau/commonsense_qa
+    dataset_name: null
+  - dataset_repo_id: social_i_qa
+    dataset_name: null
+
+results_table_path: csv/fullft_mistral_cross_evals.csv
+output_dir: null

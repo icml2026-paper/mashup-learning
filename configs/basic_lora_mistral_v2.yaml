@@ -1,0 +1,34 @@
+model_config: configs/models/lora_mistral_v2_7b.yaml
+
+batch_size: 32
+val_batch_size: 64
+lr: 1e-4
+gradient_accumulation_steps: 1
+epochs: 1
+eval_every_n_steps: 10000
+
+seed: 9
+
+prerequisites: null
+
+output_dir: null
+
+save_init: True
+save_final_checkpoint: True
+
+eval_on_test_before_training: False
+eval_on_val_before_training: True
+
+eval_on_test_intermediate: False
+eval_on_val_intermediate: False
+
+eval_on_test_final: False
+eval_on_val_final: True
+
+results_table_path: null
+
+model:
+  lora_attn_modules: ['q_proj', 'k_proj', 'v_proj']
+  apply_lora_to_mlp: True
+  lora_rank: 8
+  lora_alpha: 16

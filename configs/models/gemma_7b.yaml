@@ -1,0 +1,18 @@
+tokenizer:
+  _component_: torchtune.models.gemma.gemma_tokenizer
+  path: ./data/gemma-7b/tokenizer.model
+  max_seq_len: 2048
+
+checkpointer:
+  checkpoint_dir: ./data/gemma-7b
+  model_type: GEMMA
+  checkpoint_files:
+    - model-00001-of-00004.safetensors
+    - model-00002-of-00004.safetensors
+    - model-00003-of-00004.safetensors
+    - model-00004-of-00004.safetensors
+
+eval_shift: -2
+
+model:
+  _component_: torchtune.models.gemma.gemma_7b

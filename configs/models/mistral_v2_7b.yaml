@@ -1,0 +1,17 @@
+tokenizer:
+  _component_: torchtune.models.mistral.mistral_tokenizer
+  path: ./data/mistral-7b-instruct-v2/tokenizer.model
+  max_seq_len: 2048
+
+checkpointer:
+  checkpoint_dir: ./data/mistral-7b-instruct-v2
+  model_type: MISTRAL
+  checkpoint_files:
+    - model-00001-of-00003.safetensors
+    - model-00002-of-00003.safetensors
+    - model-00003-of-00003.safetensors
+
+eval_shift: -2
+
+model:
+  _component_: torchtune.models.mistral.mistral_7b

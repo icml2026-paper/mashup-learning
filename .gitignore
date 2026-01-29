@@ -1,0 +1,27 @@
+*__pycache__*
+results/
+wandb/
+*.csv.lock
+*.png
+
+# Generated batch scripts with hashes
+scripts/new_local_batch_script_*.sh
+
+# Temporary result files
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+.env
+.vscode/
+
+adapters/
+data/
+job_logs/
+
+extract_benchmark_accuracy.ipynb
+tmp.csv
+csv_files/tmp.csv
+oracle.ipynb
+configs_auto/
+csv/
+csv_files/
+.venv/

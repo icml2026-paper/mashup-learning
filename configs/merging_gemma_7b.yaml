@@ -1,0 +1,42 @@
+model_config: configs/models/lora_gemma_7b.yaml
+
+dataset:
+  - dataset_repo_id: allenai/ai2_arc
+    dataset_name: ARC-Easy
+
+batch_size: 32
+val_batch_size: 64
+lr: 1e-4
+gradient_accumulation_steps: 1
+epochs: 1
+eval_every_n_steps: 10
+
+seed: 9
+
+adapter_finals:
+  - "results/BasicLoRA/lora_gemma_7b/piqa/20241201_120000/adapter_epoch_0.pt"
+  - "results/BasicLoRA/lora_gemma_7b/rowan_hellaswag/20241201_130000/adapter_epoch_0.pt"
+  - "results/BasicLoRA/lora_gemma_7b/winogrande/20241201_140000/adapter_epoch_0.pt"
+
+output_dir: results/Average/lora_gemma_7b
+
+save_init: True
+save_final_checkpoint: True
+
+eval_on_test_before_training: False
+eval_on_val_before_training: True
+eval_on_test_intermediate: False
+eval_on_val_intermediate: False
+eval_on_test_final: False
+eval_on_val_final: True
+
+results_table_path: results/average_merging_results.csv
+
+evaluator: prediction
+eval_shift: -2
+
+model:
+  lora_attn_modules: ['q_proj', 'k_proj', 'v_proj']
+  apply_lora_to_mlp: True
+  lora_rank: 8
+  lora_alpha: 16
